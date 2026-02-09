@@ -5,7 +5,7 @@
  */
 
 import { google, docs_v1, drive_v3 } from 'googleapis';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { DriveService } from './DriveService';
 import { logToFile } from '../utils/logger';
 import { extractDocId } from '../utils/IdUtils';
@@ -25,7 +25,7 @@ export class DocsService {
   private purify: ReturnType<typeof createDOMPurify>;
 
   constructor(
-    private authManager: AuthManager,
+    private authManager: AuthProvider,
     private driveService: DriveService,
   ) {
     const window = new JSDOM('').window;

@@ -13,7 +13,7 @@ import {
   afterEach,
 } from '@jest/globals';
 import { SlidesService } from '../../services/SlidesService';
-import { AuthManager } from '../../auth/AuthManager';
+import type { AuthProvider } from '../../auth/AuthProvider';
 import { google } from 'googleapis';
 import { request } from 'gaxios';
 import * as fs from 'node:fs/promises';
@@ -42,7 +42,7 @@ jest.mock('node:path', () => {
 
 describe('SlidesService', () => {
   let slidesService: SlidesService;
-  let mockAuthManager: jest.Mocked<AuthManager>;
+  let mockAuthProvider: jest.Mocked<AuthProvider>;
   let mockSlidesAPI: any;
   let mockDriveAPI: any;
 
@@ -50,8 +50,8 @@ describe('SlidesService', () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     } as any;
 
@@ -73,10 +73,10 @@ describe('SlidesService', () => {
     (google.drive as jest.Mock) = jest.fn().mockReturnValue(mockDriveAPI);
 
     // Create SlidesService instance
-    slidesService = new SlidesService(mockAuthManager);
+    slidesService = new SlidesService(mockAuthProvider);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(
       mockAuthClient as any,
     );
 

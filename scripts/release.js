@@ -67,12 +67,12 @@ const main = async () => {
   fs.rmSync(path.join(distDir, 'services'), { recursive: true, force: true });
   fs.rmSync(path.join(distDir, 'utils'), { recursive: true, force: true });
 
-  // Copy native modules and dependencies (keytar, jsdom)
+  // Copy native modules and dependencies (jsdom)
   const nodeModulesDir = path.join(archiveDir, 'node_modules');
   fs.mkdirSync(nodeModulesDir, { recursive: true });
 
   const { getTransitiveDependencies } = require('./utils/dependencies');
-  const visited = getTransitiveDependencies(rootDir, ['keytar', 'jsdom']);
+  const visited = getTransitiveDependencies(rootDir, ['jsdom']);
 
   visited.forEach((pkg) => {
     const source = path.join(rootDir, 'node_modules', pkg);

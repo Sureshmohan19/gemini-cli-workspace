@@ -5,12 +5,12 @@
  */
 
 import { google, people_v1 } from 'googleapis';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { gaxiosOptions } from '../utils/GaxiosConfig';
 
 export class PeopleService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getPeopleClient(): Promise<people_v1.People> {
     const auth = await this.authManager.getAuthenticatedClient();

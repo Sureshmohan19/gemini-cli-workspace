@@ -14,7 +14,7 @@ import {
 } from '@jest/globals';
 import { DocsService } from '../../services/DocsService';
 import { DriveService } from '../../services/DriveService';
-import { AuthManager } from '../../auth/AuthManager';
+import type { AuthProvider } from '../../auth/AuthProvider';
 import { google } from 'googleapis';
 
 // Mock the googleapis module
@@ -28,7 +28,7 @@ jest.mock('dompurify', () => {
 
 describe('DocsService', () => {
   let docsService: DocsService;
-  let mockAuthManager: jest.Mocked<AuthManager>;
+  let mockAuthProvider: jest.Mocked<AuthProvider>;
   let mockDriveService: jest.Mocked<DriveService>;
   let mockDocsAPI: any;
   let mockDriveAPI: any;
@@ -37,8 +37,8 @@ describe('DocsService', () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     } as any;
 
@@ -70,10 +70,10 @@ describe('DocsService', () => {
     (google.drive as jest.Mock) = jest.fn().mockReturnValue(mockDriveAPI);
 
     // Create DocsService instance
-    docsService = new DocsService(mockAuthManager, mockDriveService);
+    docsService = new DocsService(mockAuthProvider, mockDriveService);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(
       mockAuthClient as any,
     );
   });

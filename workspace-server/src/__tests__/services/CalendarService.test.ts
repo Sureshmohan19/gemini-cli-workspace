@@ -21,15 +21,15 @@ jest.mock('../../utils/logger');
 
 describe('CalendarService', () => {
   let calendarService: CalendarService;
-  let mockAuthManager: any;
+  let mockAuthProvider: any;
   let mockCalendarAPI: any;
 
   beforeEach(() => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     };
 
@@ -55,10 +55,10 @@ describe('CalendarService', () => {
     (google.calendar as jest.Mock) = jest.fn().mockReturnValue(mockCalendarAPI);
 
     // Create CalendarService instance
-    calendarService = new CalendarService(mockAuthManager);
+    calendarService = new CalendarService(mockAuthProvider);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(mockAuthClient);
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(mockAuthClient);
   });
 
   afterEach(() => {
@@ -1070,7 +1070,7 @@ describe('CalendarService', () => {
   describe('getEvent', () => {
     beforeEach(async () => {
       const mockAuthClient = { access_token: 'test-token' };
-      mockAuthManager.getAuthenticatedClient.mockResolvedValue(mockAuthClient);
+      mockAuthProvider.getAuthenticatedClient.mockResolvedValue(mockAuthClient);
       mockCalendarAPI.calendarList.list.mockResolvedValue({
         data: {
           items: [{ id: 'primary-calendar-id', primary: true }],

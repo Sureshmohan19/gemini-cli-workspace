@@ -7,7 +7,7 @@
 import { google, gmail_v1 } from 'googleapis';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { MimeHelper } from '../utils/MimeHelper';
 import { GMAIL_SEARCH_MAX_RESULTS } from '../utils/constants';
@@ -32,7 +32,7 @@ interface GmailAttachment {
 }
 
 export class GmailService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getGmailClient(): Promise<gmail_v1.Gmail> {
     const auth = await this.authManager.getAuthenticatedClient();

@@ -5,14 +5,14 @@
  */
 
 import { google, sheets_v4, drive_v3 } from 'googleapis';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { extractDocId } from '../utils/IdUtils';
 import { gaxiosOptions } from '../utils/GaxiosConfig';
 import { buildDriveSearchQuery, MIME_TYPES } from '../utils/DriveQueryBuilder';
 
 export class SheetsService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getSheetsClient(): Promise<sheets_v4.Sheets> {
     const auth = await this.authManager.getAuthenticatedClient();

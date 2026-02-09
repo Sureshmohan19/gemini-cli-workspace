@@ -5,7 +5,7 @@
  */
 
 import { google, chat_v1, people_v1 } from 'googleapis';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { gaxiosOptions } from '../utils/GaxiosConfig';
 
@@ -19,7 +19,7 @@ interface GetMessagesParams {
 }
 
 export class ChatService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getChatClient(): Promise<chat_v1.Chat> {
     const auth = await this.authManager.getAuthenticatedClient();

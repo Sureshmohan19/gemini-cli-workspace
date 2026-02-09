@@ -16,8 +16,11 @@ The business logic for each service is separated into its own file in the
 `src/services` directory. For example, `src/services/DocsService.ts` contains
 the logic for interacting with the Google Docs API.
 
-Authentication is handled by the `src/auth/AuthManager.ts` file, which uses the
-`@google-cloud/local-auth` library to obtain and refresh OAuth 2.0 credentials.
+Authentication is intentionally not implemented in this repo.
+
+This MCP server expects the host application to provide a short-lived Google OAuth access token
+(via the `GOOGLE_WORKSPACE_ACCESS_TOKEN` environment variable). Token refresh and secure storage
+should be handled by the host.
 
 ### Adding New Tools
 

@@ -5,7 +5,7 @@
  */
 
 import { google, drive_v3 } from 'googleapis';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { gaxiosOptions } from '../utils/GaxiosConfig';
 import { escapeQueryString } from '../utils/DriveQueryBuilder';
@@ -26,7 +26,7 @@ const URL_PATTERNS = [
 ];
 
 export class DriveService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getDriveClient(): Promise<drive_v3.Drive> {
     const auth = await this.authManager.getAuthenticatedClient();

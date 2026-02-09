@@ -1,4 +1,4 @@
-# Google Workspace Extension for Gemini CLI
+# Google Workspace MCP (Access-Token-Only Fork)
 
 [![Build Status](https://github.com/gemini-cli-extensions/workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/gemini-cli-extensions/workspace/actions/workflows/ci.yml)
 
@@ -8,8 +8,10 @@ presentations, emails, chat, and calendar events without leaving your terminal.
 
 ## Prerequisites
 
-Before using the Google Workspace extension, you need to be logged into your
-Google account.
+This fork does not implement interactive OAuth. The host application must provide a valid Google OAuth access token via environment variable:
+
+- `GOOGLE_WORKSPACE_ACCESS_TOKEN` (required)
+- `GOOGLE_WORKSPACE_ACCESS_TOKEN_EXPIRY_DATE` (optional, epoch ms)
 
 ## Installation
 
@@ -17,7 +19,7 @@ Install the Google Workspace extension by running the following command from
 your terminal:
 
 ```bash
-gemini extensions install https://github.com/gemini-cli-extensions/workspace
+gemini extensions install https://github.com/Sureshmohan19/gemini-cli-workspace
 ```
 
 ## Usage
@@ -53,11 +55,6 @@ Shows your schedule for today or a specified date.
 **Command:** `/drive:search <query>`
 
 Searches your Google Drive for files matching the given query.
-
-## Deployment
-
-If you want to host your own version of this extension's infrastructure, see the
-[GCP Recreation Guide](docs/GCP-RECREATION.md).
 
 ## Resources
 

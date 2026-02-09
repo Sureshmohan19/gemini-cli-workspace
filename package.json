@@ -17,7 +17,6 @@
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "test:ci": "npm run test:ci --workspaces --if-present",
     "start": "npm run start --workspaces --if-present",
-    "auth-utils": "npm run build:auth-utils -w workspace-server && node scripts/auth-utils.js",
     "clean": "npm run clean --workspaces --if-present && rm -rf release node_modules logs docs/.vitepress/cache docs/.vitepress/dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -33,7 +32,6 @@
   },
   "dependencies": {
     "@google-apps/chat": "^0.22.0",
-    "@google-cloud/local-auth": "^3.0.1",
     "@googleapis/docs": "^9.2.1",
     "@googleapis/drive": "^20.1.0",
     "@modelcontextprotocol/sdk": "^1.26.0",
@@ -41,7 +39,6 @@
     "google-auth-library": "^10.5.0",
     "googleapis": "^171.2.0",
     "jsdom": "^28.0.0",
-    "keytar": "^7.9.0",
     "marked": "^17.0.1"
   },
   "devDependencies": {

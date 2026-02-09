@@ -13,7 +13,7 @@ import {
   afterEach,
 } from '@jest/globals';
 import { SheetsService } from '../../services/SheetsService';
-import { AuthManager } from '../../auth/AuthManager';
+import type { AuthProvider } from '../../auth/AuthProvider';
 import { google } from 'googleapis';
 
 // Mock the googleapis module
@@ -22,7 +22,7 @@ jest.mock('../../utils/logger');
 
 describe('SheetsService', () => {
   let sheetsService: SheetsService;
-  let mockAuthManager: jest.Mocked<AuthManager>;
+  let mockAuthProvider: jest.Mocked<AuthProvider>;
   let mockSheetsAPI: any;
   let mockDriveAPI: any;
 
@@ -30,8 +30,8 @@ describe('SheetsService', () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     } as any;
 
@@ -56,10 +56,10 @@ describe('SheetsService', () => {
     (google.drive as jest.Mock) = jest.fn().mockReturnValue(mockDriveAPI);
 
     // Create SheetsService instance
-    sheetsService = new SheetsService(mockAuthManager);
+    sheetsService = new SheetsService(mockAuthProvider);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(
       mockAuthClient as any,
     );
   });

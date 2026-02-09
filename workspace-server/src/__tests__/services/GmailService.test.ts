@@ -14,7 +14,7 @@ import {
 } from '@jest/globals';
 import * as fs from 'node:fs/promises';
 import { GmailService } from '../../services/GmailService';
-import { AuthManager } from '../../auth/AuthManager';
+import type { AuthProvider } from '../../auth/AuthProvider';
 import { MimeHelper } from '../../utils/MimeHelper';
 import { google } from 'googleapis';
 
@@ -26,15 +26,15 @@ jest.mock('../../utils/MimeHelper');
 
 describe('GmailService', () => {
   let gmailService: GmailService;
-  let mockAuthManager: jest.Mocked<AuthManager>;
+  let mockAuthProvider: jest.Mocked<AuthProvider>;
   let mockGmailAPI: any;
 
   beforeEach(() => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     } as any;
 
@@ -79,10 +79,10 @@ describe('GmailService', () => {
     (google.gmail as jest.Mock) = jest.fn().mockReturnValue(mockGmailAPI);
 
     // Create GmailService instance
-    gmailService = new GmailService(mockAuthManager);
+    gmailService = new GmailService(mockAuthProvider);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(
       mockAuthClient as any,
     );
   });

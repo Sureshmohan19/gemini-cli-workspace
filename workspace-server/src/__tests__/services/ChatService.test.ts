@@ -13,7 +13,7 @@ import {
   afterEach,
 } from '@jest/globals';
 import { ChatService } from '../../services/ChatService';
-import { AuthManager } from '../../auth/AuthManager';
+import type { AuthProvider } from '../../auth/AuthProvider';
 import { google } from 'googleapis';
 
 // Mock the googleapis module
@@ -22,7 +22,7 @@ jest.mock('../../utils/logger');
 
 describe('ChatService', () => {
   let chatService: ChatService;
-  let mockAuthManager: jest.Mocked<AuthManager>;
+  let mockAuthProvider: jest.Mocked<AuthProvider>;
   let mockChatAPI: any;
   let mockPeopleAPI: any;
 
@@ -30,8 +30,8 @@ describe('ChatService', () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
 
-    // Create mock AuthManager
-    mockAuthManager = {
+    // Create mock AuthProvider
+    mockAuthProvider = {
       getAuthenticatedClient: jest.fn(),
     } as any;
 
@@ -63,10 +63,10 @@ describe('ChatService', () => {
     (google.people as jest.Mock) = jest.fn().mockReturnValue(mockPeopleAPI);
 
     // Create ChatService instance
-    chatService = new ChatService(mockAuthManager);
+    chatService = new ChatService(mockAuthProvider);
 
     const mockAuthClient = { access_token: 'test-token' };
-    mockAuthManager.getAuthenticatedClient.mockResolvedValue(
+    mockAuthProvider.getAuthenticatedClient.mockResolvedValue(
       mockAuthClient as any,
     );
   });

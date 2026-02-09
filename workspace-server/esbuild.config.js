@@ -5,8 +5,6 @@
  */
 
 const esbuild = require('esbuild');
-const path = require('node:path');
-const fs = require('node:fs');
 
 async function build() {
   try {
@@ -18,10 +16,6 @@ async function build() {
       outfile: 'dist/index.js',
       minify: true,
       sourcemap: true,
-      // Replace 'open' package with our wrapper
-      alias: {
-        open: path.resolve(__dirname, 'src/utils/open-wrapper.ts'),
-      },
       // External packages that shouldn't be bundled
       external: ['jsdom'],
       // Add a loader for .node files

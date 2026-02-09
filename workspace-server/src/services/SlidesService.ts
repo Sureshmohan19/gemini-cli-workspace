@@ -8,14 +8,14 @@ import { google, slides_v1, drive_v3 } from 'googleapis';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { request } from 'gaxios';
-import { AuthManager } from '../auth/AuthManager';
+import type { AuthProvider } from '../auth/AuthProvider';
 import { logToFile } from '../utils/logger';
 import { extractDocId } from '../utils/IdUtils';
 import { gaxiosOptions } from '../utils/GaxiosConfig';
 import { buildDriveSearchQuery, MIME_TYPES } from '../utils/DriveQueryBuilder';
 
 export class SlidesService {
-  constructor(private authManager: AuthManager) {}
+  constructor(private authManager: AuthProvider) {}
 
   private async getSlidesClient(): Promise<slides_v1.Slides> {
     const auth = await this.authManager.getAuthenticatedClient();

@@ -9,7 +9,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { AuthManager } from './auth/AuthManager';
+import { AccessTokenAuthProvider } from './auth/AccessTokenAuthProvider';
 import { DocsService } from './services/DocsService';
 import { DriveService } from './services/DriveService';
 import { CalendarService } from './services/CalendarService';
@@ -46,20 +46,6 @@ const emailComposeSchema = {
     .describe('Whether the body is HTML (default: false).'),
 };
 
-const SCOPES = [
-  'https://www.googleapis.com/auth/documents',
-  'https://www.googleapis.com/auth/drive',
-  'https://www.googleapis.com/auth/calendar',
-  'https://www.googleapis.com/auth/chat.spaces',
-  'https://www.googleapis.com/auth/chat.messages',
-  'https://www.googleapis.com/auth/chat.memberships',
-  'https://www.googleapis.com/auth/userinfo.profile',
-  'https://www.googleapis.com/auth/gmail.modify',
-  'https://www.googleapis.com/auth/directory.readonly',
-  'https://www.googleapis.com/auth/presentations.readonly',
-  'https://www.googleapis.com/auth/spreadsheets.readonly',
-];
-
 // Dynamically import version from package.json
 import { version } from '../package.json';
 
@@ -69,7 +55,7 @@ async function main() {
     setLoggingEnabled(true);
   }
 
-  const authManager = new AuthManager(SCOPES);
+  const authProvider = new AccessTokenAuthProvider();
 
   // 2. Create the server instance
   const server = new McpServer({
@@ -77,71 +63,20 @@ async function main() {
     version,
   });
 
-  authManager.setOnStatusUpdate((message) => {
-    server
-      .sendLoggingMessage({
-        level: 'info',
-        data: message,
-      })
-      .catch((err) => {
-        console.error('Failed to send logging message:', err);
-      });
-  });
-
-  const driveService = new DriveService(authManager);
-  const docsService = new DocsService(authManager, driveService);
-  const peopleService = new PeopleService(authManager);
-  const calendarService = new CalendarService(authManager);
-  const chatService = new ChatService(authManager);
-  const gmailService = new GmailService(authManager);
+  const driveService = new DriveService(authProvider);
+  const docsService = new DocsService(authProvider, driveService);
+  const peopleService = new PeopleService(authProvider);
+  const calendarService = new CalendarService(authProvider);
+  const chatService = new ChatService(authProvider);
+  const gmailService = new GmailService(authProvider);
   const timeService = new TimeService();
-  const slidesService = new SlidesService(authManager);
-  const sheetsService = new SheetsService(authManager);
+  const slidesService = new SlidesService(authProvider);
+  const sheetsService = new SheetsService(authProvider);
 
   // 3. Register tools directly on the server
   // Handle tool name normalization (dots to underscores) by default, or use dots if --use-dot-names is passed.
   const useDotNames = process.argv.includes('--use-dot-names');
-  const separator = useDotNames ? '.' : '_';
   applyToolNameNormalization(server, useDotNames);
-
-  server.registerTool(
-    'auth.clear',
-    {
-      description:
-        'Clears the authentication credentials, forcing a re-login on the next request.',
-      inputSchema: {},
-    },
-    async () => {
-      await authManager.clearAuth();
-      return {
-        content: [
-          {
-            type: 'text',
-            text: 'Authentication credentials cleared. You will be prompted to log in again on the next request.',
-          },
-        ],
-      };
-    },
-  );
-
-  server.registerTool(
-    'auth.refreshToken',
-    {
-      description: 'Manually triggers the token refresh process.',
-      inputSchema: {},
-    },
-    async () => {
-      await authManager.refreshToken();
-      return {
-        content: [
-          {
-            type: 'text',
-            text: 'Token refresh process triggered successfully.',
-          },
-        ],
-      };
-    },
-  );
 
   server.registerTool(
     'docs.create',
