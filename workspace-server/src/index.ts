@@ -1098,6 +1098,8 @@ There are a list of system labels that can be modified on a message:
   const transport = new StdioServerTransport();
   await server.connect(transport);
 
+  // Keep this consistent with applyToolNameNormalization().
+  const separator = useDotNames ? '.' : '_';
   console.error(
     `Google Workspace MCP Server is running (using ${separator} for tool names). Listening for requests...`,
   );
